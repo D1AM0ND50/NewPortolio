@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T23:22:47.079Z",
+  "updatedAt": "2026-11-29T05:42:23.557Z",
   "games": [
     {
       "name": "D - REX",
@@ -13,8 +13,8 @@
       "name": "Chase a Mutant",
       "placeId": "83713265821348",
       "universeId": 10767606394,
-      "playing": 0,
-      "visits": 238,
+      "playing": 1,
+      "visits": 293,
       "icon": "https://tr.rbxcdn.com/180DAY-be3bcd954b8d699cd730ab85455e8629/512/512/Image/Png/noFilter"
     }
   ]
