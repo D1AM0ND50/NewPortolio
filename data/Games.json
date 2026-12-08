@@ -1,37 +1,37 @@
 {
-    "updatedAt":  "2026-12-08T12:57:18.115Z",
-    "games":  [
-                  {
-                      "name":  "D - REX",
-                      "placeId":  "115333712677100",
-                      "universeId":  8712127090,
-                      "playing":  0,
-                      "visits":  273,
-                      "icon":  "https://tr.rbxcdn.com/180DAY-683e46655df8356d8d380753dab90cf0/512/512/Image/Png/noFilter",
-                      "thumbnail":  "https://tr.rbxcdn.com/180DAY-980ef4b4b4639b6cfe29a484e537e847/768/432/GameMediaItem9/Png/noFilter",
-                      "description":  "This game is in early devlopment. No info is available for public for now. Be with us you will get more info soon.",
-                      "creator":  "sanityloop",
-                      "genre":  "Action",
-                      "favorites":  2,
-                      "maxPlayers":  50,
-                      "created":  "2025-09-14T08:44:05.417Z",
-                      "updated":  "2025-11-30T06:01:19.733Z"
-                  },
-                  {
-                      "name":  "Chase a Mutant",
-                      "placeId":  "83713265821348",
-                      "universeId":  10767606394,
-                      "playing":  0,
-                      "visits":  905,
-                      "icon":  "https://tr.rbxcdn.com/180DAY-56f6c0839174ddadffb6bd59248902b6/512/512/Image/Png/noFilter",
-                      "thumbnail":  "https://tr.rbxcdn.com/180DAY-577188b436c28db8f5e776f0cdfda5c4/768/432/Image/Png/noFilter",
-                      "description":  "🏃 Chase. Catch. Collect. Earn!\n\nMutants roam every biome, and they RUN when you get close! Sneak up, hold to catch one, carry it on your head, and bring it back to base.\n\nThe game has These mutations\nGolden, Radioactive, Bloodhound, Electric, Frozen, Inferno, Celestial, Unknown\n\n🧬 Catch mutants from Common to Legendary, with rare mutations\n🌲 Explore different biomes with their own mutants\n🏡 Place your mutants on your own plot and watch them roam\n💰 Every mutant earns money for you, even while you explore\n🎁 Playtime rewards, a shop, and upgrades to grow faster\n\nCan you catch them all?\n\n👍 Like and ⭐ favorite to see updates, and join our Discord for codes and news!",
-                      "creator":  "D-Rex Studio",
-                      "genre":  "Simulation",
-                      "favorites":  10,
-                      "maxPlayers":  6,
-                      "created":  "2026-09-22T14:03:15.282Z",
-                      "updated":  "2026-12-04T12:55:08.591Z"
-                  }
-              ]
+  "updatedAt": "2026-12-08T17:41:00.019Z",
+  "games": [
+    {
+      "name": "D - REX",
+      "placeId": "115333712677100",
+      "universeId": 8712127090,
+      "playing": 0,
+      "visits": 273,
+      "icon": "https://tr.rbxcdn.com/180DAY-683e46655df8356d8d380753dab90cf0/512/512/Image/Png/noFilter",
+      "thumbnail": "https://tr.rbxcdn.com/180DAY-980ef4b4b4639b6cfe29a484e537e847/768/432/GameMediaItem9/Png/noFilter",
+      "description": "This game is in early devlopment. No info is available for public for now. Be with us you will get more info soon.",
+      "creator": "sanityloop",
+      "genre": "Action",
+      "favorites": 2,
+      "maxPlayers": 50,
+      "created": "2025-09-14T08:44:05.417Z",
+      "updated": "2025-11-30T06:01:19.733Z"
+    },
+    {
+      "name": "Chase a Mutant",
+      "placeId": "83713265821348",
+      "universeId": 10767606394,
+      "playing": 0,
+      "visits": 905,
+      "icon": "https://tr.rbxcdn.com/180DAY-56f6c0839174ddadffb6bd59248902b6/512/512/Image/Png/noFilter",
+      "thumbnail": "https://tr.rbxcdn.com/180DAY-577188b436c28db8f5e776f0cdfda5c4/768/432/Image/Png/noFilter",
+      "description": "🏃 Chase. Catch. Collect. Earn!\n\nMutants roam every biome, and they RUN when you get close! Sneak up, hold to catch one, carry it on your head, and bring it back to base.\n\nThe game has These mutations\nGolden, Radioactive, Bloodhound, Electric, Frozen, Inferno, Celestial, Unknown\n\n🧬 Catch mutants from Common to Legendary, with rare mutations\n🌲 Explore different biomes with their own mutants\n🏡 Place your mutants on your own plot and watch them roam\n💰 Every mutant earns money for you, even while you explore\n🎁 Playtime rewards, a shop, and upgrades to grow faster\n\nCan you catch them all?\n\n👍 Like and ⭐ favorite to see updates, and join our Discord for codes and news!",
+      "creator": "D-Rex Studio",
+      "genre": "Simulation",
+      "favorites": 10,
+      "maxPlayers": 6,
+      "created": "2026-09-22T14:03:15.282Z",
+      "updated": "2026-12-04T12:55:08.591Z"
+    }
+  ]
 }
