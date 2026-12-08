@@ -17,22 +17,22 @@
     }
 
     :root {
-      --bg1: #0d0000;
-      --bg2: #5c0000;
+      --bg1: #000000;
+      --bg2: #041533;
       --bg-angle: 135deg;
-      --accent: #ff4747;
-      --accent-rgb: 255,71,71;
-      --card1: #ffd166;
-      --card2: #ff9900;
-      --card-text: #1a1000;
-      --card-glow: rgba(255,153,0,0.45);
+      --accent: #2f8cff;
+      --accent-rgb: 47,140,255;
+      --card1: #4da8ff;
+      --card2: #1746c7;
+      --card-text: #ffffff;
+      --card-glow: rgba(35,110,255,0.35);
     }
 
     body {
       font-family: 'Poppins', sans-serif;
       background: linear-gradient(var(--bg-angle), var(--bg1), var(--bg2));
       background-attachment: fixed;
-      color: black;
+      color: #eef4ff;
       overflow-x: hidden;
     }
 
@@ -42,8 +42,8 @@
       inset: 0;
       z-index: 5;
       pointer-events: none;
-      mix-blend-mode: multiply;
-      background: radial-gradient(circle 320px at var(--mx,50%) var(--my,25%), rgba(var(--accent-rgb),0.35), transparent 70%);
+      mix-blend-mode: screen;
+      background: radial-gradient(circle 320px at var(--mx,50%) var(--my,25%), rgba(var(--accent-rgb),0.18), transparent 70%);
     }
 
     /* Interactive particle field: replaces the old floating diamonds.
@@ -65,10 +65,10 @@
       padding: 25px 8%;
       position: sticky;
       top: 0;
-      background: rgba(255,255,255,0.8);
+      background: rgba(0,0,0,0.65);
       backdrop-filter: blur(10px);
       z-index: 100;
-      border-bottom: 1px solid rgba(0,0,0,0.08);
+      border-bottom: 1px solid rgba(var(--accent-rgb),0.2);
     }
 
     .logo {
@@ -79,14 +79,15 @@
 
     nav a {
       text-decoration: none;
-      color: black;
+      color: #eef4ff;
       margin-left: 25px;
       font-weight: 600;
       transition: 0.3s;
     }
 
-    nav a:hover {
-      opacity: 0.6;
+    nav a:hover,
+    nav a.active {
+      color: var(--card1);
     }
 
     .hero {
@@ -103,7 +104,7 @@
       font-size: 80px;
       font-weight: 800;
       text-transform: uppercase;
-      background: linear-gradient(90deg, #ffffff, #ff4747, #ffffff, #ff4747, #ffffff);
+      background: linear-gradient(90deg, #ffffff, #2f8cff, #ffffff, #2f8cff, #ffffff);
       background-size: 400% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -177,11 +178,12 @@
     }
 
     .about-card {
-      background: rgba(255,255,255,0.75);
+      background: rgba(8,16,32,0.72);
+      border: 1px solid rgba(var(--accent-rgb),0.22);
       backdrop-filter: blur(10px);
       border-radius: 30px;
       padding: 40px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
       transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
     }
 
@@ -219,7 +221,6 @@
       transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: 0 20px 50px var(--card-glow);
       cursor: pointer;
-      opacity: 0;
       animation: floatRotate 5s ease-in-out infinite;
       transform-origin: center;
     }
@@ -243,45 +244,6 @@
       }
     }
 
-    .project-card::before {
-      content: '';
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      background: rgba(255,255,255,0.9);
-      border-radius: 50%;
-      filter: blur(1px);
-      opacity: 0;
-      z-index: 2;
-    }
-
-    .project-card.show::before {
-      animation: sparkle 1.4s ease forwards;
-    }
-
-    @keyframes sparkle {
-      0% {
-        opacity: 1;
-        transform: translate(0,0) scale(0.4);
-        box-shadow:
-          0 0 0 white,
-          0 0 0 white,
-          0 0 0 white;
-      }
-
-      100% {
-        opacity: 0;
-        transform: translate(180px,-90px) scale(2.5);
-        box-shadow:
-          120px -40px 25px rgba(255,255,255,0),
-          200px 30px 35px rgba(255,255,255,0),
-          260px -70px 30px rgba(255,255,255,0);
-      }
-    }
-
-    .project-card.show {
-      opacity: 1;
-    }
 
     .project-image {
       height: 220px;
@@ -384,7 +346,8 @@
     }
 
     .price-box {
-      background: black;
+      background: #050a14;
+      border: 1px solid rgba(var(--accent-rgb),0.3);
       color: white;
       padding: 45px 30px;
       border-radius: 25px;
@@ -409,7 +372,8 @@
 
     /* Contact */
     .contact-box {
-      background: black;
+      background: #050a14;
+      border: 1px solid rgba(var(--accent-rgb),0.3);
       color: white;
       border-radius: 30px;
       padding: 60px;
@@ -451,96 +415,192 @@
       color: #f2f2f2;
     }
 
-    /* Theme customization panel */
-    #themeToggle {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 200;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      border: none;
-      background: black;
-      color: white;
-      font-size: 20px;
-      cursor: pointer;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-      transition: 0.3s;
-    }
-    #themeToggle:hover {
-      transform: scale(1.08);
-    }
-
-    #themePanel {
-      position: fixed;
-      bottom: 88px;
-      right: 24px;
-      z-index: 200;
-      width: min(270px, 85vw);
-      background: rgba(255,255,255,0.85);
-      backdrop-filter: blur(14px);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 15px 40px rgba(0,0,0,0.18);
-      font-family: 'Poppins', sans-serif;
-    }
-    #themePanel.hidden-panel {
-      display: none;
-    }
-    #themePanel h4 {
-      margin-bottom: 14px;
-      font-size: 15px;
-      font-weight: 700;
-    }
-    #themePanel label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      gap: 10px;
-    }
-    #themePanel input[type="color"] {
-      width: 38px;
-      height: 28px;
-      border: 1px solid rgba(0,0,0,0.1);
-      border-radius: 6px;
-      background: none;
-      cursor: pointer;
-    }
-    #themePanel input[type="range"] {
-      width: 120px;
-    }
-    #resetTheme {
-      width: 100%;
-      margin-top: 6px;
-      padding: 10px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(0,0,0,0.1);
-      background: none;
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 12px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-    #resetTheme:hover {
-      background: black;
-      color: white;
-    }
-
-    /* Scroll animation */
-    .hidden {
+    /* Scroll reveal. JS adds data-reveal and removes it once the element has
+       animated in, so each card's own hover/float effects work afterwards.
+       Uses translate/scale (not transform) to stay out of their way. */
+    [data-reveal] {
       opacity: 0;
-      transform: translateY(40px);
-      transition: all 1.1s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .show {
-      opacity: 1;
-      transform: translateY(0);
+    [data-reveal].in {
+      animation: revealIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s) both;
+    }
+
+    [data-reveal="up"]    { --from-y: 70px; }
+    [data-reveal="left"]  { --from-x: -90px; }
+    [data-reveal="right"] { --from-x: 90px; }
+    [data-reveal="zoom"]  { --from-y: 40px; --from-scale: 0.82; }
+
+    @keyframes revealIn {
+      from {
+        opacity: 0;
+        translate: var(--from-x, 0) var(--from-y, 0);
+        scale: var(--from-scale, 1);
+        filter: blur(10px);
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+        filter: blur(0);
+      }
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 90px;
+      height: 4px;
+      margin: 12px auto 0;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--card1), var(--card2));
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+    }
+
+    .section-title[data-reveal]::after {
+      width: 0;
+    }
+
+    #scrollProgress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 150;
+      background: linear-gradient(90deg, var(--card2), var(--card1));
+      transform-origin: left;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    /* Game side panel */
+    #panelBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s;
+    }
+
+    #gamePanel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 301;
+      width: min(460px, 100%);
+      display: flex;
+      flex-direction: column;
+      background: #050a14;
+      border-left: 1px solid rgba(var(--accent-rgb),0.35);
+      box-shadow: -20px 0 60px var(--card-glow);
+      translate: 105% 0;
+      visibility: hidden;
+      transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.5s;
+    }
+
+    body.panel-open { overflow: hidden; }
+    body.panel-open #panelBackdrop { opacity: 1; visibility: visible; }
+    body.panel-open #gamePanel {
+      translate: 0 0;
+      visibility: visible;
+      /* visible at once, so the close button can take focus */
+      transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #panelClose {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 1;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0,0,0,0.7);
+      color: white;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .panel-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    #panelImage {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+    }
+
+    .panel-body { padding: 24px 28px 28px; }
+    .panel-body h3 { font-size: 30px; font-weight: 800; }
+    #panelCreator { color: var(--card1); font-size: 14px; font-weight: 600; }
+
+    #panelDescription {
+      margin-top: 18px;
+      line-height: 1.7;
+      color: #c4d1e8;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    #panelStats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    #panelStats div {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(var(--accent-rgb),0.1);
+      border: 1px solid rgba(var(--accent-rgb),0.2);
+    }
+
+    #panelStats strong { display: block; font-size: 19px; }
+    #panelStats span {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #93a5c4;
+    }
+
+    .panel-footer {
+      padding: 18px 28px;
+      border-top: 1px solid rgba(var(--accent-rgb),0.2);
+    }
+
+    #panelPlay {
+      display: block;
+      padding: 16px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--card1), var(--card2));
+      color: var(--card-text);
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 10px 30px var(--card-glow);
+      transition: filter 0.25s ease;
+    }
+
+    #panelPlay:hover { filter: brightness(1.15); }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-reveal].in { animation-duration: 0.01s; animation-delay: 0s; }
+      #gamePanel, #panelBackdrop, .section-title::after { transition: none; }
     }
 
     @media(max-width:768px){
@@ -568,7 +628,7 @@
       }
     }
   
-    /* Custom cursor — matches the site's gold/red theme.
+    /* Custom cursor — matches the site's black/blue theme.
        Only enabled on devices with a real mouse (hover:hover + pointer:fine);
        touchscreens keep their normal behavior untouched. */
     @media (hover: hover) and (pointer: fine) {
@@ -647,17 +707,17 @@
 </section>
 
 <section id="about">
-  <h2 class="section-title hidden">About Me</h2>
+  <h2 class="section-title">About Me</h2>
 
   <div class="about">
-    <div class="about-card hidden">
+    <div class="about-card">
       <h3>Who Am I?</h3>
       <p>
         I am Diamond — a digital creator and Roblox developer focused on building futuristic systems, visual effects, scripting solutions, and immersive gameplay experiences.
       </p>
     </div>
 
-    <div class="about-card hidden">
+    <div class="about-card">
       <h3>Experience</h3>
       <p>
         With 2–3 years of experience and more than 50 clients served, I focus on high-quality work, modern visuals, and scalable systems.
@@ -676,8 +736,9 @@
         width: min(600px, 90%);
         padding: 18px 24px;
         border-radius: 50px;
-        border: 2px solid rgba(0,0,0,0.08);
-        background: rgba(255,255,255,0.7);
+        border: 2px solid rgba(var(--accent-rgb),0.3);
+        background: rgba(8,16,32,0.75);
+        color: #eef4ff;
         backdrop-filter: blur(12px);
         font-size: 18px;
         font-family: Poppins, sans-serif;
@@ -688,11 +749,11 @@
       oninput="searchProjects()"
     />
   </div>
-  <h2 class="section-title hidden">Featured Projects</h2>
+  <h2 class="section-title">Featured Projects</h2>
 
   <div class="projects-grid">
 
-    <div class="project-card hidden searchable-card" data-title="Animations" data-description="Latest animation work, pulled live from my YouTube Animations playlist." onclick="window.open('Animations.html','_blank')">
+    <div class="project-card searchable-card" data-title="Animations" data-description="Latest animation work, pulled live from my YouTube Animations playlist." onclick="window.open('Animations.html','_blank')">
       <div class="project-image" style="background:linear-gradient(135deg,var(--bg1),var(--bg2));display:flex;align-items:center;justify-content:center;font-size:64px;">🎬</div>
       <div class="project-content">
         <h3>Animations</h3>
@@ -700,7 +761,7 @@
       </div>
     </div>
 
-    <div class="project-card hidden searchable-card" data-title="Visual Effects" data-description="Fresh VFX breakdowns and showcases, pulled live from my YouTube Visual Effects playlist." onclick="window.open('VisualEffects.html','_blank')">
+    <div class="project-card searchable-card" data-title="Visual Effects" data-description="Fresh VFX breakdowns and showcases, pulled live from my YouTube Visual Effects playlist." onclick="window.open('VisualEffects.html','_blank')">
       <div class="project-image" style="background:linear-gradient(135deg,var(--bg1),var(--bg2));display:flex;align-items:center;justify-content:center;font-size:64px;">✨</div>
       <div class="project-content">
         <h3>Visual Effects</h3>
@@ -708,7 +769,7 @@
       </div>
     </div>
 
-    <div class="project-card hidden searchable-card" data-title="Scripting" data-description="Systems and scripting showcases, pulled live from my YouTube Scripting playlist." onclick="window.open('Scripting.html','_blank')">
+    <div class="project-card searchable-card" data-title="Scripting" data-description="Systems and scripting showcases, pulled live from my YouTube Scripting playlist." onclick="window.open('Scripting.html','_blank')">
       <div class="project-image" style="background:linear-gradient(135deg,var(--bg1),var(--bg2));display:flex;align-items:center;justify-content:center;font-size:64px;">💻</div>
       <div class="project-content">
         <h3>Scripting</h3>
@@ -721,7 +782,7 @@
 
 
 <section id="games">
-  <h2 class="section-title hidden">Featured Games</h2>
+  <h2 class="section-title">Featured Games</h2>
 
   <div class="games-grid">
 
@@ -729,7 +790,7 @@
          number in the Roblox link), and add the same ID to
          scripts/games.config.json. Icon, CCU and Visits come from
          data/Games.json. -->
-    <a class="game-card hidden" data-place-id="115333712677100" href="https://www.roblox.com/games/115333712677100/D-Rex" target="_blank" rel="noopener">
+    <a class="game-card" data-place-id="115333712677100" href="https://www.roblox.com/games/115333712677100/D-Rex" target="_blank" rel="noopener">
       <div class="game-image">🎮</div>
       <div class="game-info">
         <div class="game-title">D - REX</div>
@@ -740,7 +801,7 @@
       </div>
     </a>
 
-    <a class="game-card hidden" data-place-id="83713265821348" href="https://www.roblox.com/games/83713265821348/Chase-a-Mutant" target="_blank" rel="noopener">
+    <a class="game-card" data-place-id="83713265821348" href="https://www.roblox.com/games/83713265821348/Chase-a-Mutant" target="_blank" rel="noopener">
       <div class="game-image">🎮</div>
       <div class="game-info">
         <div class="game-title">Chase a Mutant</div>
@@ -757,21 +818,21 @@
 
 
 <section id="pricing">
-  <h2 class="section-title hidden">Pricing</h2>
+  <h2 class="section-title">Pricing</h2>
 
   <div class="pricing-grid">
 
-    <div class="price-box hidden">
+    <div class="price-box">
       <h3>Scripting</h3>
       <p>Starting from 1500 RBX or $10</p>
     </div>
 
-    <div class="price-box hidden">
+    <div class="price-box">
       <h3>Visual Effects</h3>
       <p>Starting from 700 RBX or $5</p>
     </div>
 
-    <div class="price-box hidden">
+    <div class="price-box">
       <h3>Animation</h3>
       <p>Starting from 700 RBX or $5</p>
     </div>
@@ -780,7 +841,7 @@
 </section>
 
 <section id="contact">
-  <div class="contact-box hidden">
+  <div class="contact-box">
     <h2>Let's Work Together</h2>
     <p>Interested in premium scripting, VFX, or animations? Reach out now.</p>
     <a class="contact-btn" href="mailto:diamondworking36@gmail.com">Contact Me</a><br><br>
@@ -792,30 +853,80 @@
   © 2026 Diamond Portfolio. All Rights Reserved.
 </footer>
 
-<div id="spotlight"></div>
+<div id="scrollProgress"></div>
 
-<button id="themeToggle" aria-label="Customize theme" aria-expanded="false">🎨</button>
-<div id="themePanel" class="hidden-panel">
-  <h4>Customize theme</h4>
-  <label>Color 1 <input type="color" id="bg1Input" value="#0d0000"></label>
-  <label>Color 2 <input type="color" id="bg2Input" value="#5c0000"></label>
-  <label>Angle <input type="range" id="angleInput" min="0" max="360" value="135"></label>
-  <label>Glow color <input type="color" id="accentInput" value="#ff4747"></label>
-  <button id="resetTheme">Reset to default</button>
-</div>
+<div id="panelBackdrop"></div>
+<aside id="gamePanel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+  <button id="panelClose" aria-label="Close game details">&times;</button>
+  <div class="panel-scroll">
+    <img id="panelImage" alt="">
+    <div class="panel-body">
+      <h3 id="panelTitle"></h3>
+      <p id="panelCreator"></p>
+      <p id="panelDescription"></p>
+      <div id="panelStats"></div>
+    </div>
+  </div>
+  <div class="panel-footer">
+    <a id="panelPlay" target="_blank" rel="noopener">▶ Play on Roblox</a>
+  </div>
+</aside>
+
+<div id="spotlight"></div>
 
 <script>
 
+  // =============================
+  // SCROLL REVEAL
+  // =============================
+  const revealGroups = [
+    ['.section-title', () => 'up'],
+    ['.about-card',    i => i % 2 ? 'right' : 'left'],
+    ['#projectSearch', () => 'zoom'],
+    ['.project-card',  () => 'up'],
+    ['.game-card',     () => 'zoom'],
+    ['.price-box',     () => 'up'],
+    ['.contact-box',   () => 'zoom']
+  ];
+
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if(entry.isIntersecting){
-        entry.target.classList.add('show');
-      }
+    // Cards that come into view together animate one after another.
+    entries.filter(e => e.isIntersecting).forEach((entry, i) => {
+      const el = entry.target;
+      el.style.setProperty('--delay', `${i * 0.15}s`);
+      el.classList.add('in');
+      observer.unobserve(el);
+      el.addEventListener('animationend', function done(e) {
+        if (e.target !== el || e.animationName !== 'revealIn') return;
+        el.removeAttribute('data-reveal');
+        el.classList.remove('in');
+        el.removeEventListener('animationend', done);
+      });
+    });
+  }, { threshold: 0.15 });
+
+  revealGroups.forEach(([selector, direction]) => {
+    document.querySelectorAll(selector).forEach((el, i) => {
+      el.dataset.reveal = direction(i);
+      observer.observe(el);
     });
   });
 
-  const hiddenElements = document.querySelectorAll('.hidden');
-  hiddenElements.forEach((el) => observer.observe(el));
+  // Progress bar + highlight the nav link of the section on screen
+  const progressBar = document.getElementById('scrollProgress');
+  const navLinks = document.querySelectorAll('nav a');
+  function updateScrollUI() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+
+    let current = '';
+    document.querySelectorAll('section[id]').forEach(section => {
+      if (section.getBoundingClientRect().top < window.innerHeight / 2) current = '#' + section.id;
+    });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === current));
+  }
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  updateScrollUI();
 
   function searchProjects() {
     const input = document.getElementById('projectSearch').value.toLowerCase();
@@ -845,6 +956,7 @@
       const compact = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 
       data.games.forEach(game => {
+        gameDetails.set(String(game.placeId), game);
         const card = document.querySelector(`.game-card[data-place-id="${game.placeId}"]`);
         if (!card) return;
         card.querySelector('.stat-ccu').textContent = compact.format(game.playing);
@@ -868,7 +980,87 @@
       console.error('loadGameStats:', err);
     }
   }
+  const gameDetails = new Map();
   loadGameStats();
+
+  // =============================
+  // GAME SIDE PANEL
+  // =============================
+  const gamePanel = document.getElementById('gamePanel');
+  const panelImage = document.getElementById('panelImage');
+  let openedCard = null;
+
+  function openGamePanel(card) {
+    const game = gameDetails.get(card.dataset.placeId) || {};
+    const number = n => n == null ? '—' : n.toLocaleString('en-US');
+    const date = d => d ? new Date(d).toLocaleDateString('en-US', { dateStyle: 'medium' }) : '—';
+    const title = card.querySelector('.game-title').textContent;
+
+    document.getElementById('panelTitle').textContent = title;
+    document.getElementById('panelCreator').textContent =
+      [game.creator && `By ${game.creator}`, game.genre].filter(Boolean).join(' · ');
+    document.getElementById('panelDescription').textContent =
+      game.description || 'More details coming soon.';
+
+    const image = game.thumbnail || game.icon;
+    panelImage.hidden = !image;
+    panelImage.removeAttribute('src'); // don't show the previous game while loading
+    if (image) panelImage.src = image;
+    panelImage.alt = `${title} screenshot`;
+
+    const stats = [
+      ['Playing now', number(game.playing)],
+      ['Visits', number(game.visits)],
+      ['Favorites', number(game.favorites)],
+      ['Server size', number(game.maxPlayers)],
+      ['Created', date(game.created)],
+      ['Last updated', date(game.updated)]
+    ];
+    document.getElementById('panelStats').replaceChildren(...stats.map(([label, value]) => {
+      const box = document.createElement('div');
+      const strong = document.createElement('strong');
+      const span = document.createElement('span');
+      strong.textContent = value;
+      span.textContent = label;
+      box.append(strong, span);
+      return box;
+    }));
+
+    document.getElementById('panelPlay').href = card.href;
+    gamePanel.querySelector('.panel-scroll').scrollTop = 0;
+    openedCard = card;
+    document.body.classList.add('panel-open');
+    document.getElementById('panelClose').focus({ preventScroll: true });
+  }
+
+  function closeGamePanel() {
+    if (!document.body.classList.contains('panel-open')) return;
+    document.body.classList.remove('panel-open');
+    openedCard.focus({ preventScroll: true });
+  }
+
+  document.querySelectorAll('.game-card').forEach(card => {
+    card.addEventListener('click', e => {
+      // Ctrl/Cmd/Shift-click still opens the Roblox page directly.
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      openGamePanel(card);
+    });
+  });
+  document.getElementById('panelClose').addEventListener('click', closeGamePanel);
+  document.getElementById('panelBackdrop').addEventListener('click', closeGamePanel);
+
+  document.addEventListener('keydown', e => {
+    if (!document.body.classList.contains('panel-open')) return;
+    if (e.key === 'Escape') closeGamePanel();
+    // Keep Tab inside the panel while it is open
+    if (e.key === 'Tab') {
+      const first = document.getElementById('panelClose');
+      const last = document.getElementById('panelPlay');
+      e.preventDefault();
+      (document.activeElement === first ? last : first).focus();
+    }
+  });
 
   // =============================
   // MOUSE / TOUCH FOLLOW LIGHT SOURCE
@@ -899,7 +1091,7 @@
   // =============================
   const particleCanvas = document.getElementById('particles');
   const pctx = particleCanvas.getContext('2d');
-  let dotRGB = '255,71,71'; // kept in sync with the theme's accent color
+  let dotRGB = '47,140,255'; // kept in sync with the theme's accent color
   let pw, ph, dots = [];
 
   function resizeParticleCanvas() {
@@ -1035,59 +1227,6 @@
       parallaxRaf = null;
     });
   }, { passive: true });
-
-  // =============================
-  // THEME CUSTOMIZATION PANEL
-  // =============================
-  const themeToggle = document.getElementById('themeToggle');
-  const themePanel = document.getElementById('themePanel');
-  const bg1Input = document.getElementById('bg1Input');
-  const bg2Input = document.getElementById('bg2Input');
-  const angleInput = document.getElementById('angleInput');
-  const accentInput = document.getElementById('accentInput');
-  const resetThemeBtn = document.getElementById('resetTheme');
-
-  const defaultTheme = {
-    bg1: '#0d0000',
-    bg2: '#5c0000',
-    angle: 135,
-    accent: '#ff4747'
-  };
-
-  themeToggle.addEventListener('click', () => {
-    const isHidden = themePanel.classList.toggle('hidden-panel');
-    themeToggle.setAttribute('aria-expanded', String(!isHidden));
-  });
-
-  function hexToRgb(hex) {
-    const clean = hex.replace('#', '');
-    const bigint = parseInt(clean, 16);
-    const r = (bigint >> 16) & 255;
-    const g = (bigint >> 8) & 255;
-    const b = bigint & 255;
-    return `${r},${g},${b}`;
-  }
-
-  function applyTheme() {
-    rootEl.style.setProperty('--bg1', bg1Input.value);
-    rootEl.style.setProperty('--bg2', bg2Input.value);
-    rootEl.style.setProperty('--bg-angle', angleInput.value + 'deg');
-    rootEl.style.setProperty('--accent', accentInput.value);
-    rootEl.style.setProperty('--accent-rgb', hexToRgb(accentInput.value));
-    dotRGB = hexToRgb(accentInput.value);
-  }
-
-  [bg1Input, bg2Input, angleInput, accentInput].forEach(input => {
-    input.addEventListener('input', applyTheme);
-  });
-
-  resetThemeBtn.addEventListener('click', () => {
-    bg1Input.value = defaultTheme.bg1;
-    bg2Input.value = defaultTheme.bg2;
-    angleInput.value = defaultTheme.angle;
-    accentInput.value = defaultTheme.accent;
-    applyTheme();
-  });
 
   // =============================
   // CUSTOM CURSOR

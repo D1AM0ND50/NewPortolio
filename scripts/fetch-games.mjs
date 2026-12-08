@@ -42,6 +42,11 @@ const icons = await getJson(
   `https://thumbnails.roblox.com/v1/games/icons?universeIds=${ids}&size=512x512&format=Png`
 );
 
+// Wide screenshot for the homepage's game side panel.
+const thumbs = await getJson(
+  `https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=${ids}&countPerUniverse=1&size=768x432&format=Png`
+);
+
 const payload = {
   updatedAt: new Date().toISOString(),
   games: games.map((game) => {
@@ -52,7 +57,18 @@ const payload = {
       ...game,
       playing: info.playing,
       visits: info.visits,
-      icon: icon ? icon.imageUrl : ''
+      icon: icon ? icon.imageUrl : '',
+      thumbnail:
+        thumbs.data
+          .find((t) => t.universeId === game.universeId)
+          ?.thumbnails.find((t) => t.state === 'Completed')?.imageUrl ?? '',
+      description: info.description ?? '',
+      creator: info.creator?.name ?? '',
+      genre: info.genre_l1 ?? '',
+      favorites: info.favoritedCount,
+      maxPlayers: info.maxPlayers,
+      created: info.created,
+      updated: info.updated
     };
   })
 };

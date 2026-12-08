@@ -17,15 +17,15 @@
     }
 
     :root {
-      --bg1: #0d0000;
-      --bg2: #5c0000;
+      --bg1: #000000;
+      --bg2: #041533;
       --bg-angle: 135deg;
-      --accent: #ff4747;
-      --accent-rgb: 255,71,71;
-      --card1: #ffd166;
-      --card2: #ff9900;
-      --card-text: #1a1000;
-      --card-glow: rgba(255,153,0,0.45);
+      --accent: #2f8cff;
+      --accent-rgb: 47,140,255;
+      --card1: #4da8ff;
+      --card2: #1746c7;
+      --card-text: #ffffff;
+      --card-glow: rgba(35,110,255,0.35);
     }
 
     body {
@@ -339,7 +339,7 @@
       .grid-heading, .video-grid, .playlist-footer-link, .updated-note { padding-left: 20px; padding-right: 20px; }
     }
   
-    /* Custom cursor — matches the site's gold/red theme.
+    /* Custom cursor — matches the site's black/blue theme.
        Only enabled on devices with a real mouse (hover:hover + pointer:fine);
        touchscreens keep their normal behavior untouched. */
     @media (hover: hover) and (pointer: fine) {
@@ -429,7 +429,7 @@
   // =============================
   const particleCanvas = document.getElementById('particles');
   const pctx = particleCanvas.getContext('2d');
-  let dotRGB = '255,71,71';
+  let dotRGB = '47,140,255';
   let pw, ph, dots = [];
 
   function resizeParticleCanvas() {
